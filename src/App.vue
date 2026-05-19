@@ -1,12 +1,9 @@
 <script setup>
-import Layout from './views/layout/Layout.vue';
-
 </script>
 
 <template>
-  <Layout></Layout>
+  <router-view />
 </template>
 
 <style scoped>
-
 </style>

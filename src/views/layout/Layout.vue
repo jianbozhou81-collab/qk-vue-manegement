@@ -14,20 +14,106 @@
     
     <el-container>
       <!-- 侧边栏 -->
-      <el-aside width="200px">
-        菜单栏
+      <el-aside width="220px">
+        <el-menu
+          :default-active="activeMenu"
+          router
+          class="sidebar-menu"
+        >
+          <el-menu-item index="/home">
+            <span class="menu-icon menu-icon--circle"></span>
+            <span>首页</span>
+          </el-menu-item>
+
+          <el-sub-menu index="clue">
+            <template #title>
+              <span class="menu-icon menu-icon--circle"></span>
+              <span>线索管理</span>
+            </template>
+            <el-menu-item index="/clue/list">
+              <span class="menu-icon menu-icon--dot"></span>
+              <span>线索列表</span>
+            </el-menu-item>
+            <el-menu-item index="/clue/pool">
+              <span class="menu-icon menu-icon--dot"></span>
+              <span>线索池</span>
+            </el-menu-item>
+          </el-sub-menu>
+
+          <el-sub-menu index="business">
+            <template #title>
+              <span class="menu-icon menu-icon--circle"></span>
+              <span>商机管理</span>
+            </template>
+            <el-menu-item index="/business/list">
+              <span class="menu-icon menu-icon--dot"></span>
+              <span>商机列表</span>
+            </el-menu-item>
+            <el-menu-item index="/business/pool">
+              <span class="menu-icon menu-icon--dot"></span>
+              <span>公海池</span>
+            </el-menu-item>
+          </el-sub-menu>
+
+          <el-menu-item index="/customer">
+            <span class="menu-icon menu-icon--circle"></span>
+            <span>客户管理</span>
+          </el-menu-item>
+
+          <el-sub-menu index="resource">
+            <template #title>
+              <span class="menu-icon menu-icon--circle"></span>
+              <span>资源管理</span>
+            </template>
+            <el-menu-item index="/resource/course">
+              <span class="menu-icon menu-icon--dot"></span>
+              <span>课程管理</span>
+            </el-menu-item>
+            <el-menu-item index="/resource/activity">
+              <span class="menu-icon menu-icon--dot"></span>
+              <span>活动管理</span>
+            </el-menu-item>
+          </el-sub-menu>
+
+          <el-sub-menu index="system">
+            <template #title>
+              <span class="menu-icon menu-icon--circle"></span>
+              <span>系统管理</span>
+            </template>
+            <el-menu-item index="/system/dept">
+              <span class="menu-icon menu-icon--dot"></span>
+              <span>部门管理</span>
+            </el-menu-item>
+            <el-menu-item index="/system/role">
+              <span class="menu-icon menu-icon--dot"></span>
+              <span>角色管理</span>
+            </el-menu-item>
+            <el-menu-item index="/system/user">
+              <span class="menu-icon menu-icon--dot"></span>
+              <span>用户管理</span>
+            </el-menu-item>
+            <el-menu-item index="/system/log">
+              <span class="menu-icon menu-icon--dot"></span>
+              <span>系统日志</span>
+            </el-menu-item>
+          </el-sub-menu>
+        </el-menu>
       </el-aside>
 
       <!-- 主要内容区 -->
       <el-main>
-        
+        <router-view />
       </el-main>
     </el-container>
   </el-container>
 </template>
 
 <script setup>
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 
+const route = useRoute()
+const activeMenu = computed(() => route.path)
 </script>
 
 <style scoped>
@@ -80,8 +166,43 @@
   border-right: 1px solid #dcdfe6;
 }
 
-.el-menu {
+.sidebar-menu {
   border-right: none;
+}
+
+.sidebar-menu :deep(.el-sub-menu__title),
+.sidebar-menu :deep(.el-menu-item) {
+  background-color: #fff;
+}
+
+.sidebar-menu :deep(.el-sub-menu__title:hover),
+.sidebar-menu :deep(.el-menu-item:hover) {
+  background-color: #ecf5ff !important;
+}
+
+.sidebar-menu :deep(.el-sub-menu .el-menu-item.is-active),
+.sidebar-menu > .el-menu-item.is-active {
+  color: #409eff;
+}
+
+.menu-icon {
+  display: inline-block;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.menu-icon--circle {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #666;
+  border-radius: 50%;
+}
+
+.menu-icon--dot {
+  width: 6px;
+  height: 6px;
+  background-color: #666;
+  border-radius: 50%;
 }
 
 .el-main {
